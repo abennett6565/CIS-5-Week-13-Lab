@@ -10,6 +10,8 @@ struct Student {
   double gpa;
 };
 
+// takes s as a const Student& because since the function is only meant to output the data, passing in a read only
+// version of the variable is more efficient than making a whole copy of it with the same results
 void printStudent(const Student& s) {
   // TODO: print the id, name, and gpa on one line, then "\n"
   std::cout << s.id << " " << s.name << " " << s.gpa << "\n";
@@ -26,7 +28,7 @@ int main() {
   std::string full = first + " " + last;
   // TODO: print "Full name: " and the full name, then "Length: " and its size()
   std::cout << "Full name: " << full << "\n";
-  std::cout << "Length: " << full.size() - 1 << "\n";
+  std::cout << "Length: " << full.size() << "\n";
 
   // Part 2: a roster of three
   const int N = 3;
